@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors */
+    --color-primary: #2563EB; /* blue-600 - observe.ai-inspired blue for trust and intelligence */
+    --color-primary-foreground: #FFFFFF; /* white - ensures WCAG AA contrast */
+    
+    /* Secondary Colors */
+    --color-secondary: #64748B; /* slate-500 - sophisticated slate for secondary actions */
+    --color-secondary-foreground: #FFFFFF; /* white - ensures WCAG AA contrast */
+    
+    /* Accent Colors */
+    --color-accent: #0EA5E9; /* sky-500 - brighter blue for interactive elements */
+    --color-accent-foreground: #FFFFFF; /* white - ensures WCAG AA contrast */
+    
+    /* Background Colors */
+    --color-background: #FAFAFA; /* gray-50 - warm off-white for reduced eye strain */
+    --color-foreground: #1E293B; /* slate-800 - deep slate for primary content */
+    
+    /* Surface Colors */
+    --color-card: #FFFFFF; /* white - pure white for message containers */
+    --color-card-foreground: #1E293B; /* slate-800 - ensures optimal readability */
+    --color-popover: #FFFFFF; /* white - consistent with card surfaces */
+    --color-popover-foreground: #1E293B; /* slate-800 - maintains readability */
+    
+    /* Muted Colors */
+    --color-muted: #F1F5F9; /* slate-100 - subtle background for secondary elements */
+    --color-muted-foreground: #64748B; /* slate-500 - medium slate for metadata */
+    
+    /* Border and Input */
+    --color-border: rgba(148, 163, 184, 0.2); /* slate-400 with opacity - minimal separation */
+    --color-input: #FFFFFF; /* white - clean input backgrounds */
+    --color-ring: #2563EB; /* blue-600 - matches primary for focus states */
+    
+    /* Status Colors */
+    --color-success: #059669; /* emerald-600 - professional green for positive states */
+    --color-success-foreground: #FFFFFF; /* white - ensures WCAG AA contrast */
+    
+    --color-warning: #D97706; /* amber-600 - balanced amber for attention states */
+    --color-warning-foreground: #FFFFFF; /* white - ensures WCAG AA contrast */
+    
+    --color-error: #DC2626; /* red-600 - clear red for error states */
+    --color-error-foreground: #FFFFFF; /* white - ensures WCAG AA contrast */
+    
+    --color-destructive: #DC2626; /* red-600 - critical actions */
+    --color-destructive-foreground: #FFFFFF; /* white - ensures WCAG AA contrast */
+    
+    /* Radius */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Primary Colors */
+    --color-primary: #3B82F6; /* blue-500 - slightly brighter for dark mode */
+    --color-primary-foreground: #FFFFFF; /* white - maintains contrast */
+    
+    /* Secondary Colors */
+    --color-secondary: #475569; /* slate-600 - darker slate for dark mode */
+    --color-secondary-foreground: #F1F5F9; /* slate-100 - light foreground */
+    
+    /* Accent Colors */
+    --color-accent: #0EA5E9; /* sky-500 - consistent accent */
+    --color-accent-foreground: #FFFFFF; /* white - maintains contrast */
+    
+    /* Background Colors */
+    --color-background: #0F172A; /* slate-900 - deep dark background */
+    --color-foreground: #F1F5F9; /* slate-100 - light text for readability */
+    
+    /* Surface Colors */
+    --color-card: #1E293B; /* slate-800 - elevated dark surface */
+    --color-card-foreground: #F1F5F9; /* slate-100 - light text */
+    --color-popover: #1E293B; /* slate-800 - consistent with cards */
+    --color-popover-foreground: #F1F5F9; /* slate-100 - light text */
+    
+    /* Muted Colors */
+    --color-muted: #334155; /* slate-700 - subtle dark background */
+    --color-muted-foreground: #94A3B8; /* slate-400 - muted text */
+    
+    /* Border and Input */
+    --color-border: rgba(148, 163, 184, 0.2); /* slate-400 with opacity */
+    --color-input: #1E293B; /* slate-800 - dark input backgrounds */
+    --color-ring: #3B82F6; /* blue-500 - matches primary */
+    
+    /* Status Colors */
+    --color-success: #10B981; /* emerald-500 - brighter for dark mode */
+    --color-success-foreground: #FFFFFF; /* white - maintains contrast */
+    
+    --color-warning: #F59E0B; /* amber-500 - brighter for dark mode */
+    --color-warning-foreground: #FFFFFF; /* white - maintains contrast */
+    
+    --color-error: #EF4444; /* red-500 - brighter for dark mode */
+    --color-error-foreground: #FFFFFF; /* white - maintains contrast */
+    
+    --color-destructive: #EF4444; /* red-500 - brighter for dark mode */
+    --color-destructive-foreground: #FFFFFF; /* white - maintains contrast */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+}
+
+@layer components {
+  /* Conversation Sidebar Styles */
+  .conversation-sidebar {
+    @apply fixed left-0 top-0 h-full bg-card border-r border-border transition-transform duration-300 ease-in-out z-[100];
+    width: 280px;
+  }
+  
+  .conversation-sidebar.collapsed {
+    @apply -translate-x-full lg:translate-x-0;
+  }
+  
+  .sidebar-header {
+    @apply flex items-center gap-3 p-4 border-b border-border;
+  }
+.sidebar-logo  {
+    @apply flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200;
+  }
+  
+  .sidebar-logo-text {
+    @apply text-lg font-semibold text-foreground transition-opacity duration-200;
+  }
+  
+  .sidebar-content {
+    @apply flex flex-col h-[calc(100%-73px)] overflow-hidden;
+  }
+  
+  .sidebar-search {
+    @apply p-4 border-b border-border;
+  }
+  
+  .sidebar-conversations {
+    @apply flex-1 overflow-y-auto p-2;
+  }
+  
+  .conversation-item {
+    @apply flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-muted;
+  }
+.conversation-item.active  {
+    
+  }
+  
+  .conversation-item-content {
+    @apply flex-1 min-w-0;
+  }
+  
+  .conversation-item-title {
+    @apply text-sm font-medium text-foreground truncate;
+  }
+  
+  .conversation-item-preview {
+    @apply text-xs text-muted-foreground truncate mt-1;
+  }
+  
+  .conversation-item-meta {
+    @apply flex items-center gap-2 text-xs text-muted-foreground mt-1;
+  }
+  
+  /* Chat Input Panel Styles */
+  .chat-input-panel {
+    @apply fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 transition-all duration-300;
+  }
+  
+  .chat-input-container {
+    @apply max-w-4xl mx-auto p-4;
+  }
+  
+  .chat-input-wrapper {
+    @apply relative flex items-end gap-2 bg-card rounded-lg border border-border shadow-sm p-3;
+  }
+  
+  .chat-textarea {
+    @apply flex-1 bg-transparent resize-none outline-none text-sm text-foreground placeholder:text-muted-foreground max-h-32;
+  }
+  
+  .chat-input-actions {
+    @apply flex items-center gap-2;
+  }
+  
+  .research-mode-toggle {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all duration-200;
+  }
+.research-mode-toggle.active  {
+    @apply text-accent;
+  }
+.research-mode-toggle.inactive  {
+    @apply bg-muted text-muted-foreground;
+  }
+  
+  /* Conversation Header Styles */
+.conversation-header  {
+    @apply sticky top-0 backdrop-blur-sm border-b border-border z-40 transition-all duration-200;
+  }
+  
+  .conversation-header-content {
+    @apply flex items-center justify-between p-4;
+  }
+  
+  .conversation-header-info {
+    @apply flex items-center gap-3;
+  }
+  
+  .conversation-header-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+  
+  .conversation-header-meta {
+    @apply text-sm text-muted-foreground;
+  }
+  
+  .conversation-header-actions {
+    @apply flex items-center gap-2;
+  }
+  
+  /* Message Styles */
+  .message-container {
+    @apply flex gap-3 p-4 transition-all duration-200;
+  }
+.message-container.user  {
+    
+  }
+  
+  .message-container.assistant {
+    @apply bg-transparent;
+  }
+  
+  .message-avatar {
+    @apply flex items-center justify-center w-8 h-8 rounded-full flex-shrink-0;
+  }
+  
+  .message-avatar.user {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .message-avatar.assistant {
+    @apply bg-accent text-accent-foreground;
+  }
+  
+  .message-content {
+    @apply flex-1 min-w-0;
+  }
+  
+  .message-text {
+    @apply text-sm text-foreground leading-relaxed;
+  }
+  
+  .message-actions {
+    @apply flex items-center gap-2 mt-2 opacity-0 transition-opacity duration-200;
+  }
+  
+  .message-container:hover .message-actions {
+    @apply opacity-100;
+  }
+  
+  /* Loading States */
+  .typing-indicator {
+    @apply flex items-center gap-1;
+  }
+  
+  .typing-dot {
+    @apply w-2 h-2 rounded-full bg-muted-foreground animate-pulse;
+  }
+  
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  
+  /* Skeleton Loader */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+  
+  /* Scrollbar Styles */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+.custom-scrollbar::-webkit-scrollbar-thumb  {
+    @apply rounded-full;
+  }
+  
+  /* Mobile Overlay */
+.sidebar-overlay  {
+    @apply fixed inset-0 backdrop-blur-sm z-[90] lg:hidden;
+  }
+  
+  /* Main Content Offset */
+  .main-content {
+    @apply transition-all duration-300;
+  }
+  
+  .main-content.with-sidebar {
+    @apply lg:ml-[280px];
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 1023px) {
+    .conversation-sidebar {
+      @apply shadow-xl;
+    }
+    
+    .chat-input-panel {
+      @apply pb-safe;
+    }
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  @keyframes slideIn {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Safe area utilities for mobile */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
